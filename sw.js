@@ -1,8 +1,8 @@
 
 const scope = self.registration.scope;
 const prefix = `hermes:${scope}:`;
-const cacheName = prefix + 'b75210ed3bfc';
-const urls = ["index.html","icons/192.png","icons/512.png","icons/apple.png","icons/maskable.png","manifest.webmanifest","assets/Regular-SvqfeLYq.woff","assets/Bold-BE72Y0Oc.woff","assets/index-CNjrUCrZ.css","assets/index-D4cnVD9i.js"].map((path) => new URL(path, scope).href);
+const cacheName = prefix + 'cd4347c8101a';
+const urls = ["index.html","icons/192.png","icons/512.png","icons/apple.png","icons/maskable.png","manifest.webmanifest","assets/Regular-SvqfeLYq.woff","assets/exchange-BjV5kh2Z.svg","assets/Bold-BE72Y0Oc.woff","assets/index-BhavK0AS.css","assets/index-M2b__V1L.js"].map((path) => new URL(path, scope).href);
 const index = new URL('index.html', scope).href;
 
 self.addEventListener('install', (event) => {
