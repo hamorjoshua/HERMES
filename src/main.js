@@ -13,10 +13,18 @@ function advance(){
   state=stepTick(state);draft=[state];save(saveKey,state);notice=state.note;
   if (state.status!=='playing' || oldEra!==state.era) stop();
 }
+function tickDial(tick) {
+  return Array.from({length:12},(_,i)=>{
+    const angle=i*Math.PI/6-Math.PI/2;
+    const xy=r=>[50+r*Math.cos(angle),50+r*Math.sin(angle)];
+    const [x1,y1]=xy(i+1===tick?46.8:48),[x2,y2]=xy(49.5);
+    return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" class="dial-tick '+(i+1===tick?'now':i+1<tick?'past':'')+'"/>';
+  }).join('');
+}
 function graph(s,m) {
   const lines=edges.map(([a,b],i)=>{
     const [x1,y1]=positions[a],[x2,y2]=positions[b];
-    return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="var(--'+(i===m.edge?'accent':'line')+')" stroke-width="'+(i===m.edge?'1.4':'.75')+'"/>';
+    return '<line class="route '+(i===m.edge?'active':'')+'" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="var(--'+(i===m.edge?'accent':'line')+')" stroke-width="'+(i===m.edge?'1.4':'.75')+'"/>';
   }).join('');
   const targets=edges.map(([a,b],id)=>{
     const occupied=s.parked.includes(id), cls='edge'+(occupied?' parked':'')+(m.edge===id?' next':'')+(state.parked.includes(id)!==occupied?' changed':'');
@@ -25,9 +33,9 @@ function graph(s,m) {
   }).join('');
   const nodes=s.nodes.map((n,i)=>{
     const [x,y]=positions[i], who=n.owner===null?'–':letters[n.owner];
-    return '<button class="node '+(n.owner===null?'neutral':'power'+n.owner)+(state.nodes[i].strength!==n.strength?' changed':'')+'" style="left:'+x+'%;top:'+y+'%" data-do="node-'+i+'" aria-label="Siphon N'+i+', '+who+', strength '+n.strength+'"><small>N'+i+'</small>'+who+n.strength+'</button>';
+    return '<button class="node '+(n.owner===null?'neutral':'power'+n.owner)+(state.nodes[i].strength!==n.strength?' changed':'')+'" style="left:'+x+'%;top:'+y+'%" data-do="node-'+i+'" aria-label="Siphon N'+i+', '+who+', strength '+n.strength+'"><small>N'+i+'</small><b>'+who+' '+n.strength+'</b></button>';
   }).join('');
-  return '<div class="graph"><svg viewBox="0 0 100 100" aria-hidden="true">'+lines+'</svg>'+targets+nodes+'</div>';
+  return '<div class="graph"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="dial-ring" cx="50" cy="50" r="48"/>'+tickDial(s.tick)+lines+'</svg>'+targets+nodes+'</div>';
 }
 function forecastLine(s,m) {
   if (m.edge===null) return letters[m.power]+' has no march.';
