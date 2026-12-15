@@ -1,4 +1,4 @@
-import {edges} from './engine.js';
+import {edges, trophyPrice} from './engine.js';
 import {clans, crest, islands, island, ship} from './art.js';
 import {crossing} from './records.js';
 
@@ -6,9 +6,9 @@ const ports=[[50,11],[85,30],[85,70],[50,89],[15,70],[15,30]];
 const lanes=edges.map(([u,v])=>ports[u].map((a,i)=>(a+ports[v][i])/2));
 const at=([x,y])=>`left:${x}%;top:${y}%`;
 
-function port(id, {owner,strength}, changed, ended) {
-  const label = owner===null ? 'Empty island' : `${clans[owner]}, ${strength} defenders${ended?'':'. Buy trophy for 3 silver'}`;
-  return `<button class="port clan${owner} ${changed?'pending':''}" style="${at(ports[id])}"
+function port(id, {owner,strength}, changed, ended, game) {
+  const label = owner===null ? 'Empty island' : `${clans[owner]}, ${strength} defenders${ended?'':'. Buy trophy for '+trophyPrice(game,owner)+' silver'}`;
+  return `<button class="port clan${owner} ${game?.oath?.patron===owner && owner!==null?'favoured':''} ${changed?'pending':''}" style="${at(ports[id])}"
     data-do="node-${id}" aria-label="${islands[id]}, ${label}" ${ended?'disabled':''}>
     ${island(id,owner)}
     <span class="nameplate">${owner===null?'':crest(owner)}${islands[id]}<b>${strength}</b></span>
@@ -35,7 +35,7 @@ export function chart(s, saved, m) {
   });
   return `<div class="chart">
     <svg class="routes" aria-hidden="true" viewBox="0 0 100 100">${routes.join('')}</svg>
-    ${s.nodes.map((n,id)=>port(id,n,saved.nodes[id].strength!==n.strength,done)).join('')}
+    ${s.nodes.map((n,id)=>port(id,n,saved.nodes[id].strength!==n.strength,done,s)).join('')}
     ${targets.join('')}</div>`;
 }
 
@@ -62,7 +62,7 @@ export async function sail(board,s,next,m) {
     const portEl=id===u?origin:board.querySelector(`[data-do="node-${id}"]`);
     const before=s.nodes[id];
     const strength=Math.min(6,before.strength+Number(id===m.reinforce))-(id===u?force:0);
-    portEl.outerHTML=port(id,{...before,strength},false,true);
+    portEl.outerHTML=port(id,{...before,strength},false,true,s);
   }
   const fleet=Array.from({length:force},(_,i)=>{
     const el=moving(ports[u],ports[u][0]>ports[v][0]?'west':'');
@@ -78,7 +78,7 @@ export async function sail(board,s,next,m) {
   });
   const landing=destination.animate([{filter:'none'},{filter:'brightness(2)'},{filter:'none'}],
     {delay:580,duration:160}).finished.then(()=>{
-      destination.outerHTML=port(v,{owner:m.owner,strength:m.remaining},false,true);
+      destination.outerHTML=port(v,{owner:m.owner,strength:m.remaining},false,true,s);
     });
   await Promise.all([...fleet,landing]);
   if (!trade || !board.isConnected) return;

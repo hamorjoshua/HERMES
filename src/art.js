@@ -1,5 +1,6 @@
 // Small block-print illustrations share a limited palette and the clan's spot colour.
 export const clans = ['Hrafn', 'Fjeld', 'Lind'];
+export const jarls = ['Yrsa', 'Torvald', 'Svala'];
 export const islands = ['Ravnøy', 'Helle', 'Falkvik', 'Skar', 'Eidholm', 'Varda'];
 export const relics = ['Axe', 'Sword', 'Shield'];
 const svg = (box, body, cls='') => `<svg class="${cls}" viewBox="${box}" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
@@ -13,6 +14,7 @@ export function crest(owner) {
     <path transform="translate(3 4)" d="${marks[owner]}" fill="#fff6da"/>`, 'crest clan'+owner);
 }
 const icons = {
+  rings:'M14 12a6 6 0 1 1-12 0 6 6 0 0 1 12 0m8 0a6 6 0 1 1-12 0 6 6 0 0 1 12 0M12 1v3m0 16v3',
   silver:'M3 8c0-4 13-4 13 0S3 12 3 8v8c0 4 13 4 13 0V8M3 12c0 4 13 4 13 0m1-5c6 0 5 8 0 8m0-5v2',
   harbour:'M9 5a3 3 0 1 0 6 0 3 3 0 0 0-6 0m3 3v14M7 11h10M2 14q2 7 10 8 8-1 10-8l-4 2m-16-2 4 2',
   fortune:'M2 11h20v9H2zM2 11V8q0-4 4-4h12q4 0 4 4v3M7 4v16M17 4v16M11 11v3h2v-3',

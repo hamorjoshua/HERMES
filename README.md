@@ -10,7 +10,7 @@ Use Node 22.12+ on the 22.x line or Node 24+. Run `npm ci`, then `npm run dev`. 
 
 The illustrated chart calls the original engine. The forecast covers up to three days within a summer. Open the guide to enable optional sound for the session. Saves under `hermes.run` now store a ledger alongside the engine state. Version 1 saves retain their game and trophy counts, with earlier purchases marked unrecorded. Draft orders remain unsaved until committed.
 
-Balance, automatic versus manual timing, early endings by purchase, the value of sets, variety and the final title remain open. Measure the economy before tuning. The patron experiment is deferred until Phase 3.
+Balance, automatic versus manual timing, early endings by purchase, the value of sets, variety and the final title remain open.
 
 ## Credits
 
@@ -21,3 +21,14 @@ Balance, automatic versus manual timing, early endings by purchase, the value of
 ## Phase 2
 
 Read the [balance report](BALANCE.md) for the exact score ceiling, winning strategies and simulated buying opportunities. Run `npm run balance` for the full analysis or `npm run balance -- --sample-only` for the policy simulations. The analysis runs separately from the game.
+
+## Phase 3 — The sworn jarl
+
+Choose **Oaths → Play sworn jarl** beside the summer on the chart. Classic remains the default. To switch back, tap the current clan, Swear or Neutral and choose **Play Classic**. Commit or undo drafts first. The two games keep separate saves. Restart affects only the active game.
+
+- Swear for free before the first purchase or day advancement each summer. Mooring or recalling a flotilla leaves the free choice open. Close the oath book to continue as a neutral merchant.
+- Patron trophies cost 2 silver, rival trophies 4 and neutral purchases 3. The current island holder determines the price. Gold borders identify the patron’s islands.
+- Changing sides, breaking an oath or swearing late costs 3 silver. These orders can be drafted and undone. Earlier purchases keep their recorded price.
+- A sole leader pays 4 per matching trophy only if it is the patron at settlement. An unbacked leader still starts weaker next summer. The Thing pays 8 per complete set for everyone. Oaths expire at winter.
+
+These are provisional playtest terms in `TERMS` in [the engine](src/engine.js). Classic keeps its version 2 save in `hermes.run` and can still load version 1. The experiment uses version 3 in `hermes.sworn`. The selected mode is stored in `hermes.mode`. The Phase 2 solver and balance figures apply to Classic only.
