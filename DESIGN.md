@@ -26,6 +26,12 @@ You are a seafaring merchant. Clans raid each other across a ring of islands eve
 | Vault reset | Each autumn, the season's trophies are sold at the winter market |
 | Patron | The jarl you're sworn to. His men sell you arms cheaply, rival clans charge more, and breaking your oath carries a price |
 
+**Character and tone.** The player is ethically questionable: a very opportunistic enterprise with a grim hobby. You profiteer off warring Vikings, selling them ale and rope on the way to a raid, while collecting their arms as trophies. Ideas for carrying that:
+- A dry, ledger-like voice: raids, burned islands and dead war bands show up as line items and margins.
+- The trophy hall is your pride, and slightly ghoulish: each piece labelled with whose it was and how it came to you.
+- The irony at the Thing: when no clan wins, you sell the peace back to them with the weapons you bought off them during the war.
+- The war is bad for everyone except you, and the game shouldn't pretend otherwise.
+
 **The paradox is intentional.** Buying a clan's arms weakens it, and you need that same clan to win for its trophies to pay. Keep this tension; the theme explains it rather than removing it.
 
 **One merchant, one decision.** The same flotilla that slows a raid also earns from it. So you can moor where you want to slow a clan, or where the most raids will pass for the most silver, and those aren't always the same crossing.
@@ -35,6 +41,7 @@ The name still fits: Hermes is the god of merchants and of travellers.
 ### Showing raids as ships
 - A raid is drawn as ships leaving the attacking island, one ship per point of strength (half the island's strength, rounded down).
 - With a flotilla on the crossing, the raiders stop to trade, so the fleet arrives **staggered** instead of all at once. The defenders face it piecemeal, so the raid counts as one ship weaker (the −1).
+- Show the stagger: the raid lands in visible waves. The first ships beach while the rest are still tied up at the flotilla.
 - Arriving ships meet the defenders. If more ships arrive than there are defenders, the island changes hands with the survivors. If they're equal, both sides are wiped out and the island burns. If fewer, the defenders are reduced.
 - The flotilla then casts off to its next crossing (and splits if you have fewer than six).
 - The forecast reads naturally: "4 ships from Ravnsey to Holm, and your flotilla is on that crossing."
