@@ -1,95 +1,201 @@
-# Hermes: Brokerage Idler: design notes
+# Design spec: Viking-era merchant game (code name HERMES)
 
-Living brainstorm doc. Started as an attempt at a mobile, single-player take on Pax Pamir-style coalition play.
+> **The name is a provisional code name.** "HERMES" (the repository) and "Brokerage" (the current in-game title) are placeholders. Do **not** derive design, theme, mechanics, art, in-game names or the final title from either name, or from any mythology the code name suggests. The theme is defined in this document, not by the name. The final title is undecided.
 
-## Pitch
-Three powers (A, B, C) fight over a six-node ring on their own. You are not one of them. You are a broker who profits from the war by steering it from outside.
+This document is written for an agent developing the prototype into a full game. Read it in full before changing anything.
 
-## Theme (working): merchant flotillas in a Viking-era archipelago
-You are a seafaring merchant. Clans raid each other across a ring of islands every summer. You profit from the war twice: by selling to the raiders on the water, and by buying their arms on land.
+## 0. How to read this spec
 
-| Mechanic | Fiction |
+Every design statement carries a status:
+
+- **[DECIDED]**: settled by the owner. Implement as written.
+- **[DIRECTION]**: the intended direction. Implement it, but keep it easy to adjust.
+- **[EXPERIMENT]**: a mechanic to try. Implement it behind a switch (a named constant or setting) with the current behaviour still available, so the owner can playtest both.
+- **[OPEN]**: an unresolved question for the owner to settle by playtesting. **Do not decide it.** Keep the current behaviour, or make it switchable, and list it in your summary.
+
+When something isn't covered here, choose the option that changes the rules least, and flag it.
+
+## 1. Pitch
+
+**[DECIDED]** Three Viking-era clans raid each other across a ring of islands, every summer, on their own. You are not one of them. You are a seafaring merchant who profits from the war twice: you moor floating markets on the sea crossings and sell to the war bands on their way to a raid, and you buy the clans' arms off their islands to hang as trophies in your hall. Which trophies pay depends on how the summer ends: one clan triumphant, or the whole sea collapsing into a peace nobody can make without you.
+
+## 2. Series tone (shared with the code-name-CASTOR game)
+
+**[DECIDED]** The themed games in this series share a signature tone: **grand strategy seen from an odd, slightly absurd angle, played completely straight.**
+
+- The player is the one sane (or at least competent) person inside a ridiculous arrangement. Here: the war is a disaster for everyone except you.
+- The humour comes from the *system*, which is true to how power and war actually worked. Merchants really did grow rich on wars. **Never write jokes, puns or winks.** Write it dry and let the arrangement be funny.
+- Grand-strategy flavour (clans, summers, assemblies, oaths), seen through a small, readable board.
+
+## 3. Character and voice
+
+**[DECIDED]** The player is ethically questionable: a very opportunistic enterprise with a grim hobby. You profiteer off warring clans, selling them ale and rope on their way to a raid, while collecting their arms as trophies.
+
+**[DIRECTION]** Carry it through:
+- **A dry, ledger-like voice.** Raids, burned islands and dead war bands appear as line items, margins and inventory. Example log lines (tone, not final copy):
+  - "Summer 2, day 7. Ravnsey raided Holm. Four ships; one stopped at our flotilla. Ale sold: 2 silver. Holm defenders: 1 remaining."
+  - "Acquired: Skarfell war axe, lightly used. Skarfell garrison reduced accordingly."
+- **The trophy hall is your pride, and slightly ghoulish.** Each piece is catalogued with whose it was, where and when it was bought, and what it cost the clan.
+- **The irony at the Thing:** when no clan wins, you supply the peace with the weapons you bought off them during the war.
+- The game never pretends the war is good. It just notes that it's profitable.
+
+## 4. Theme and mapping
+
+**[DECIDED]** Setting: a fictional Viking-era archipelago. Historical setting, invented specifics: invent island names, clan names, jarls and places with a Norse feel. Don't use real historical persons, and don't copy any existing game's names, cards, map or art.
+
+| Mechanic (engine term) | Fiction |
 |---|---|
-| Nodes | Islands, each held by a clan |
-| Edges | Sea crossings |
-| The three powers | Rival clans |
-| March | A clan raids a neighbouring island across a crossing. Raids happen every tick whether or not you act |
+| Node | An island, held by a clan |
+| Edge | A sea crossing |
+| Powers A, B, C | Three rival clans |
+| Node strength | The island's defenders / war band |
+| Tick | A day of the raiding summer |
+| March | A clan raids a neighbouring island across a crossing. Raids happen every day whether or not you act |
+| Reinforce | The clan musters more warriors on its weakest island |
 | Parked token | A **flotilla**: a floating market (ale, food, rope, gear) moored on a crossing |
-| Raid through your flotilla | The war band can't resist stopping. Some drink too long, trade gear away or straggle, so the raid lands one warrior short (−1). You keep the silver (+2) |
-| Bump | The flotilla is sold out and moves on to the next crossing. If business was good (fewer than six flotillas), it splits in two |
-| Siphon | **Buy trophies:** buy a clan's arms off one of its islands to hang in your hall. The island is weaker for it (−1) |
-| Vault | Trophies in your hall, by clan |
-| Hegemony | The winning clan's arms are the prized ones, so its trophies pay 4× |
-| Unstable island | Burned and abandoned. Three burned islands means the sea has fallen into chaos and the summer ends |
-| Collapse | No clear winner: the clans meet at the **Thing** (the assembly) and must exchange arms to make peace. Only the merchant holding everyone's weapons can supply the exchange, so complete sets count: 8 × your smallest pile |
+| Reserve | Flotillas in harbour, not yet moored |
+| Park / recall | Moor a flotilla on a crossing / call it back to harbour |
+| March through a parked token | The war band stops to trade, so the fleet arrives **staggered** and the defenders face it piecemeal: the raid counts as one weaker (−1). You keep the silver (+2) |
+| Bump / displacement | The flotilla is sold out and casts off to a neighbouring crossing. If business was good (fewer than six flotillas in total), it splits in two |
+| Cash | Silver |
+| Siphon (3 cash) | **Buy trophies**: buy a clan's arms off one of its islands. The island is weaker for it (−1) |
+| Node siphoned to 0 | The island is left defenceless and abandoned (unstable) |
+| Vault | Your trophy hall, by clan |
+| Unstable node | A burned or abandoned island |
 | Era | One raiding summer. Three summers make a game |
-| Vault reset | Each autumn, the season's trophies are sold at the winter market |
-| Patron | The jarl you're sworn to. His men sell you arms cheaply, rival clans charge more, and breaking your oath carries a price |
+| Era ends at tick 12 or 3 unstable | Autumn, or the sea falls into chaos early |
+| Hegemony (sole leader) | One clan dominates. Its arms are the prized ones: 4 × its trophies |
+| Collapse (tie or 3+ unstable) | No clear winner. The clans meet at the **Thing** (the assembly) and must exchange arms to make peace. Only the merchant holding everyone's weapons can supply the exchange, so complete sets count: 8 × your smallest pile |
+| Vault reset between eras | Each autumn, the season's trophies are sold at the winter market |
+| Next-era penalty for the winner | The victorious clan's second island starts thinly held the next summer |
+| Score / target 36 | Wealth / your fortune |
 
-**Character and tone.** The player is ethically questionable: a very opportunistic enterprise with a grim hobby. You profiteer off warring Vikings, selling them ale and rope on the way to a raid, while collecting their arms as trophies. Ideas for carrying that:
-- A dry, ledger-like voice: raids, burned islands and dead war bands show up as line items and margins.
-- The trophy hall is your pride, and slightly ghoulish: each piece labelled with whose it was and how it came to you.
-- The irony at the Thing: when no clan wins, you sell the peace back to them with the weapons you bought off them during the war.
-- The war is bad for everyone except you, and the game shouldn't pretend otherwise.
+**[DECIDED] The paradox is intentional.** Buying a clan's arms weakens it, and you need that same clan to win for its trophies to pay. Keep this tension. The theme explains it; do not "fix" it.
 
-**The paradox is intentional.** Buying a clan's arms weakens it, and you need that same clan to win for its trophies to pay. Keep this tension; the theme explains it rather than removing it.
+**[DECIDED] Single ship raids.** The rules never let a raid drop below 1. A single ship can't arrive staggered: stopping at the flotilla only delays the whole army, so it lands at full strength. You still earn the silver, and the flotilla still moves on. **No rule change.**
 
-**One merchant, one decision.** The same flotilla that slows a raid also earns from it. So you can moor where you want to slow a clan, or where the most raids will pass for the most silver, and those aren't always the same crossing.
+**[DECIDED]** Flotillas don't change which crossing a clan chooses. The forecast shows the next raid; the skill is mooring where it will come.
 
-The name still fits: Hermes is the god of merchants and of travellers.
+## 5. Current implementation (as of this spec)
 
-### Showing raids as ships
-- A raid is drawn as ships leaving the attacking island, one ship per point of strength (half the island's strength, rounded down).
-- With a flotilla on the crossing, the raiders stop to trade, so the fleet arrives **staggered** instead of all at once. The defenders face it piecemeal, so the raid counts as one ship weaker (the −1).
-- Show the stagger: the raid lands in visible waves. The first ships beach while the rest are still tied up at the flotilla.
-- Arriving ships meet the defenders. If more ships arrive than there are defenders, the island changes hands with the survivors. If they're equal, both sides are wiped out and the island burns. If fewer, the defenders are reduced.
-- The flotilla then casts off to its next crossing (and splits if you have fewer than six).
+Plain JavaScript, Vite, installable offline PWA, portrait mobile. No framework.
+
+| File | Role |
+|---|---|
+| `src/engine.js` | Pure game rules: `initialState`, `legal`, `simulateAction`, `march`, `stepTick`, `valuation`, `edges`, `letters` |
+| `src/main.js` | Board rendering, input, auto-tick timer, save/load (`localStorage` key `hermes.run`) |
+| `src/shell.js` | Shared page shell (header, stats, dialogs, buttons, save helpers). The same shell is used by sibling prototypes via `body` class |
+| `src/style.css` | Shared styles; `body.hermes` holds this game's palette |
+| `src/pwa.js`, `vite.config.js`, `public/` | Offline service worker, manifest, icons |
+| `test/game.test.js` | Rules tests (`npm test`, Node's built-in runner) |
+| `.github/workflows/deploy.yml` | Builds, tests and publishes to GitHub Pages on push to `main` |
+
+### Exact current rules
+- **Map:** 6 nodes in a ring, edges `[0,1] [1,2] [2,3] [3,4] [4,5] [5,0]` plus chords `[0,2] [2,4] [4,0]` (9 edges). Power A owns N0, N1; B owns N2, N3; C owns N4, N5. Even nodes start at strength 3, odd at 2.
+- **Start:** cash 2, reserve 2, nothing parked, vault [0,0,0], score 0, era 1, tick 1.
+- **Each tick (`stepTick`):** the active power is `(tick − 1) % 3` (A, B, C in turn).
+  1. It reinforces its weakest node by +1 (ties: lowest id; cap 6).
+  2. It chooses a march: from an owned node `u` (strength ≥ 2 after reinforcement) to a non-owned neighbour `v`, maximising `strength(u) − strength(v)` (first edge wins ties). Force = `floor(strength(u) / 2)`; `u` loses that much.
+  3. If the edge is parked (a flotilla): +2 cash, the token leaves that edge and is displaced onto free edges touching `u` or `v`. **Two** tokens are placed if total tokens < 6, otherwise one; any that can't fit go to reserve. Force becomes `max(1, force − 1)`.
+  4. Resolve: force > defender → capture with `force − defender` strength; equal → node becomes neutral, strength 0, **unstable**; less → defender reduced.
+  5. If 3+ nodes are unstable, or it is tick 12, the era is scored. Otherwise tick + 1.
+- **Player actions (any number per tick, before stepping):** park (reserve > 0, edge free), recall (edge parked), siphon (cash ≥ 3, node owned, strength ≥ 1: cash −3, vault[owner] +1, strength −1; at 0 the node goes neutral and unstable; 3 unstable ends the era at once).
+- **Era scoring (`valuation`):** count nodes per owner. Collapse if 3+ unstable or the top count is tied: score `8 × min(vault)`. Otherwise score `4 × vault[leader]`.
+- **Between eras:** nodes reset to the start layout, except the winner's odd node starts at strength 1. Vault resets. Parked tokens return to reserve. Cash and token count carry over.
+- **End:** after era 3, won if score ≥ 36.
+- **UI:** orders are drafted (undo) and committed. The clock is stepped manually or runs automatically at 1× / 2× (4 s or 2 s per tick), pausing at era ends. A forecast dialog previews the next tick.
+
+### Known balance facts
+- The tests contain a scripted line that reaches exactly 36, so the game is winnable.
+- An earlier, incomplete search found nothing above 16. How forgiving the game is remains unmeasured; see 8.2.
+
+## 6. Presentation
+
+### 6.1 Raids as ships [DECIDED]
+- A raid is drawn as ships leaving the attacking island, **one ship per point of force**.
+- With a flotilla on the crossing, the fleet arrives **in visible waves**: the first ships beach while the rest are still tied up at the flotilla (the −1).
+- Arriving ships meet the defenders, drawn as the island's war band: capture, mutual wipe-out (the island burns), or a reduced garrison.
+- Afterwards the flotilla casts off to its next crossing; if it splits, show it splitting.
 - The forecast reads naturally: "4 ships from Ravnsey to Holm, and your flotilla is on that crossing."
 
-**A single ship** can't arrive staggered: stopping at the flotilla only delays the whole army, so it still lands at full strength. This matches the current rule that a raid never drops below 1. You still earn the silver, and the flotilla still moves on.
+### 6.2 Visual identity [DIRECTION]
+- Distinct and grounded, **not** the usual horned-helmet look. Candidates: woodcut or block-print illustration, stitched sail cloth, carved wood, a ledger-and-ink frame for the merchant's view. Pick one and hold it everywhere.
+- Each clan gets one colour and one emblem, readable at phone size and distinguishable without colour (shape or pattern too).
+- The sea map replaces the abstract ring but keeps the same topology and positions, so the board stays readable.
+- **The trophy hall** is a first-class screen: a wall of catalogued weapons, by clan, with ledger entries.
 
-Notes:
-- Flotillas don't change which crossing a clan chooses. The forecast shows the next raid, and the skill is mooring where it will come.
-- The Viking era is a historical setting, so there's no IP issue, but it's a popular one. Give it a distinct visual identity (e.g. woodcut or stitched-sail art rather than the usual horned-helmet look).
+### 6.3 Readability [DECIDED]
+- The next raid (and ideally the next two or three) must always be visible on the board, not only in a dialog. Mooring where raids will come is the core skill.
+- Every number on screen must be explainable in fiction ("Holm: 3 defenders", "Trophies: Skarfell 2").
+- Keep the current clarity features: drafted orders with undo, forecast, pause.
 
-## Core loop
-- Each tick, one power reinforces its weakest node and marches along its best edge.
-- **Park** reserve tokens on edges. A march through a parked token is weakened by 1, the token is bumped onto a neighbouring edge, and you earn +2 cash.
-- **Siphon** (3 cash): take a cube from a power's node into your vault for that power, which weakens the node. A node siphoned to 0 becomes unstable.
-- An era ends after 12 ticks or once 3 nodes are unstable. Scoring:
-  - **Hegemony** (one clear leader): 4 × your vault for the leader.
-  - **Collapse** (tie, or 3+ unstable): 8 × your smallest vault.
-- 3 eras, target 36.
+### 6.4 Audio [DIRECTION]
+Optional and off by default. Sparse: oars, a market bell at a flotilla, a ledger stamp at scoring.
 
-## What's interesting
-- **The dominance check survived the move to mobile.** Hegemony vs. collapse is the core of Pamir: you are betting on the *shape* of the outcome, not on owning a faction.
-- **Two scoring paths pull against each other.** Back a winner, or keep things balanced and spread your bets. Siphoning feeds both.
-- **Your interference is your income.** A bumped token both weakens the march and pays you. Elegant loop.
-- The automated marches replace opponents, which suits single-player mobile.
+## 7. Terminology and copy
 
-## What isn't working yet
-- **Money is too scarce.** You start with 2 cash, a bump pays +2, and a siphon costs 3. In a quick search I couldn't score more than 16 of 36 (that search was cut short, so it's not conclusive). With so few actions, the choice between the two scoring paths barely shows up.
-- **Siphoning can end the era early.** Draining a node makes it unstable, and 3 unstable nodes end the era. That could be good tension, but right now it probably just cuts eras short.
-- **No commitment.** You can fill any vault at any time and vaults reset every era, so you are spreading bets, not declaring loyalty. You never risk much by guessing wrong. In Pamir, the drama comes from *when you defect*.
+**[DIRECTION]** Rename all player-facing text to the fiction: islands, crossings, clans, raids, flotillas, silver, trophies, summers, the Thing, winter market. Engine identifiers may stay as they are; only player-facing text changes. Rewrite the guide in the merchant's dry voice, keeping every rule it currently explains.
 
-## Ideas
+## 8. Mechanics roadmap
 
-### Patron (headline idea)
-Bring back commitment and defection:
-- Each era (or once for the whole run, with a cost to switch) you declare a **patron** power.
-- Siphoning from your patron is cheap. Siphoning from rivals is expensive, or costs you standing with your patron.
-- **Hegemony only pays if your patron is the leader.** Otherwise you get nothing, or a small consolation.
-- **Defecting** (switching patron mid-era) is allowed but costs something real: lose part of the vault, pay cash, or skip a tick.
-- Collapse still pays on your smallest vault, so "stay neutral and engineer a collapse" stays a valid alternative to picking a side.
+### 8.1 Keep as is [DECIDED]
+- The paradox (section 4).
+- Hegemony vs. collapse scoring as the core bet on the *shape* of the outcome.
+- Flotillas earn from the same raids they weaken. The tension between mooring to slow a clan and mooring where most raids pass is the main decision; keep it.
+- The −1 is the stagger; single ships still land in full.
 
-Effects: parking and siphoning become ways to prop up your side or sabotage rivals. Choosing *when* to switch gives back the Pamir defection moment. Each siphon matters more, which also eases the money problem even if you can afford fewer of them.
+### 8.2 Economy [OPEN, measure first]
+The economy is tight: you start with 2 silver, a flotilla earns 2, and trophies cost 3. Before changing anything:
+1. Build a solver or beam-search harness over `engine.js` (pure and deterministic, so this is straightforward) and measure: best score, how many distinct strategies reach 36, and how often a reasonable player can act.
+2. Report the findings. Candidate knobs, to be decided by the owner: trophy cost 2; flotilla earnings +3; a small silver trickle; trophies partly carried between summers.
 
-### Other knobs
-- Loosen money first: cheaper siphon (2), bigger bump payout (+3), or a trickle of +1 cash every few ticks.
-- Let vault cubes carry partly into the next era (e.g. half), so loyalty builds up over the run.
-- Make the march forecast more prominent: deciding where to park is the main skill, so the player should always see the next 2–3 marches.
-- Possible "event" ticks (a power's border opens, a node revolts) for variety between runs. Right now every run is the same.
+### 8.3 Patron: the sworn jarl [EXPERIMENT]
+Purpose: bring commitment and defection into the bet.
+- Each summer (variant: once per game, with a cost to switch) you swear to one jarl, so one clan is your patron.
+- Buying your patron's arms is cheap; buying from rival clans costs more.
+- Hegemony pays only if your patron's clan is the leader (variant: rivals pay a small consolation).
+- Breaking your oath mid-summer is allowed, at a real cost: lose part of the hall, pay silver, or lose a day.
+- Collapse still pays on your smallest pile, so staying neutral and engineering a collapse remains a valid alternative.
+Implement behind a switch, with every number a named constant.
 
-## Open questions
-- Is the idler framing (auto-ticks at 1×/2×) helping, or would turn-by-turn play be better?
-- Should collapse stay worth 8× the smallest vault, or does that make playing neutral too strong once money is fixed?
+### 8.4 Other open questions [OPEN]
+- Is the automatic clock (the "idler" framing at 1× / 2×) better than turn-by-turn play?
+- Can buying trophies end a summer too early (3 abandoned islands)? Good tension or a trap?
+- Is collapse at 8 × the smallest pile too strong once the economy is fixed?
+- Variety between games: the start is currently identical every time. Candidates: clan temperaments (different raid rules per clan), weather or event days, varied island layouts. Nothing chosen.
+- Final title.
+
+## 9. Development phases
+
+Do them in order. Each phase ends with tests passing, a production build, and a short summary for the owner listing anything flagged [OPEN].
+
+### Phase 1: Theme pass (no rule changes)
+- New visual identity, the sea map, clans, flotillas, ships, the trophy hall, and the copy and guide in the merchant's voice.
+- Raid animation as ships and waves (6.1), always-visible forecast (6.3), and the ledger log.
+- **Acceptance:** `engine.js` behaviour unchanged (existing tests pass untouched); every rule in section 5 is still visible and explained in fiction; works offline, in portrait, and with reduced motion.
+
+### Phase 2: Measurement
+- Solver / beam harness and a balance report (8.2). No tuning without owner sign-off.
+
+### Phase 3: Experiments
+- Patron (8.3) behind a switch, plus any economy knobs the owner chooses. Add tests for each.
+
+### Phase 4: Variety and content [OPEN until the owner chooses]
+- Whatever the owner picks from 8.4.
+
+## 10. Engineering constraints
+
+- Keep `engine.js` **pure and deterministic**: no DOM, no time, no unseeded randomness. If randomness is added, seed it and store the seed in the state.
+- Every new rule gets a test in `test/`. Existing tests must keep passing; change a test only when a rule deliberately changes, and say so.
+- **Saves:** the save format is versioned (see `shell.js`). If the state shape changes, bump the version and either migrate old saves or reset them cleanly. Never crash on an old save.
+- Offline PWA: all fonts and art must be bundled locally and licensed, with credits added to the repo. No external network requests at runtime.
+- Portrait mobile first (narrow screens and short heights). Touch targets at least 44 px. Respect `prefers-reduced-motion`. Keep ARIA labels meaningful in fiction.
+- `shell.js` and `style.css` are shared with sibling prototypes in other repositories. Changes here won't propagate, so keep this game's styling scoped under `body.hermes` (or rename the scope as part of the theme pass).
+- Publishing: pushing to `main` runs `.github/workflows/deploy.yml`, which detects the repository's Pages source.
+
+## 11. Non-goals
+
+- No direct control of a clan and no combat you fight yourself. You never command a war band.
+- No multiplayer.
+- No copying of Pax Pamir (the original inspiration for the dominance check) or of any other game's names, cards, map or art.
+- No jokes in the writing (see section 2).
