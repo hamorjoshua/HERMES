@@ -32,6 +32,17 @@ You are a seafaring merchant. Clans raid each other across a ring of islands eve
 
 The name still fits: Hermes is the god of merchants and of travellers.
 
+### Showing raids as ships
+- A raid is drawn as ships leaving the attacking island, one ship per point of strength (half the island's strength, rounded down).
+- With a flotilla on the crossing, one ship peels off and moors at it. The rest sail on (the −1).
+- Arriving ships meet the defenders. If more ships arrive than there are defenders, the island changes hands with the survivors. If they're equal, both sides are wiped out and the island burns. If fewer, the defenders are reduced.
+- The flotilla then casts off to its next crossing (and splits if you have fewer than six).
+- The forecast reads naturally: "4 ships from Ravnsey to Holm, and your flotilla is on that crossing."
+
+**Choice to be made: a single-ship raid through a flotilla.** The rules never let a raid drop below 1, so a lone ship passing a flotilla still lands at full strength, while you still earn the silver and the flotilla still moves. With ships on screen, that one ship would have to both stop and keep going. Options:
+- Change the rule: the lone ship stops at the flotilla and the raid fizzles.
+- Keep the rule and stage it: the lone ship stops briefly, trades, and sails on.
+
 Notes:
 - Flotillas don't change which crossing a clan chooses. The forecast shows the next raid, and the skill is mooring where it will come.
 - The Viking era is a historical setting, so there's no IP issue, but it's a popular one. Give it a distinct visual identity (e.g. woodcut or stitched-sail art rather than the usual horned-helmet look).
