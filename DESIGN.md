@@ -5,6 +5,37 @@ Living brainstorm doc. Started as an attempt at a mobile, single-player take on 
 ## Pitch
 Three powers (A, B, C) fight over a six-node ring on their own. You are not one of them. You are a broker who profits from the war by steering it from outside.
 
+## Theme (working): merchant flotillas in a Viking-era archipelago
+You are a seafaring merchant. Clans raid each other across a ring of islands every summer. You profit from the war twice: by selling to the raiders on the water, and by buying their arms on land.
+
+| Mechanic | Fiction |
+|---|---|
+| Nodes | Islands, each held by a clan |
+| Edges | Sea crossings |
+| The three powers | Rival clans |
+| March | A clan raids a neighbouring island across a crossing. Raids happen every tick whether or not you act |
+| Parked token | A **flotilla**: a floating market (ale, food, rope, gear) moored on a crossing |
+| Raid through your flotilla | The war band can't resist stopping. Some drink too long, trade gear away or straggle, so the raid lands one warrior short (−1). You keep the silver (+2) |
+| Bump | The flotilla is sold out and moves on to the next crossing. If business was good (fewer than six flotillas), it splits in two |
+| Siphon | **Buy trophies:** buy a clan's arms off one of its islands to hang in your hall. The island is weaker for it (−1) |
+| Vault | Trophies in your hall, by clan |
+| Hegemony | The winning clan's arms are the prized ones, so its trophies pay 4× |
+| Unstable island | Burned and abandoned. Three burned islands means the sea has fallen into chaos and the summer ends |
+| Collapse | No clear winner: the clans meet at the **Thing** (the assembly) and must exchange arms to make peace. Only the merchant holding everyone's weapons can supply the exchange, so complete sets count: 8 × your smallest pile |
+| Era | One raiding summer. Three summers make a game |
+| Vault reset | Each autumn, the season's trophies are sold at the winter market |
+| Patron | The jarl you're sworn to. His men sell you arms cheaply, rival clans charge more, and breaking your oath carries a price |
+
+**The paradox is intentional.** Buying a clan's arms weakens it, and you need that same clan to win for its trophies to pay. Keep this tension; the theme explains it rather than removing it.
+
+**One merchant, one decision.** The same flotilla that slows a raid also earns from it. So you can moor where you want to slow a clan, or where the most raids will pass for the most silver, and those aren't always the same crossing.
+
+The name still fits: Hermes is the god of merchants and of travellers.
+
+Notes:
+- Flotillas don't change which crossing a clan chooses. The forecast shows the next raid, and the skill is mooring where it will come.
+- The Viking era is a historical setting, so there's no IP issue, but it's a popular one. Give it a distinct visual identity (e.g. woodcut or stitched-sail art rather than the usual horned-helmet look).
+
 ## Core loop
 - Each tick, one power reinforces its weakest node and marches along its best edge.
 - **Park** reserve tokens on edges. A march through a parked token is weakened by 1, the token is bumped onto a neighbouring edge, and you earn +2 cash.
