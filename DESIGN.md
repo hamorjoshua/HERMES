@@ -74,6 +74,8 @@ When something isn't covered here, choose the option that changes the rules leas
 
 **[DECIDED] Single ship raids.** The rules never let a raid drop below 1. A single ship can't arrive staggered: stopping at the flotilla only delays the whole army, so it lands at full strength. You still earn the silver, and the flotilla still moves on. **No rule change.**
 
+**[DECIDED] The flotilla is the weakest part of the theme, and it stays.** No seafaring people ever moored a floating market on a crossing because a raid might pass, so the concept borders on a joke and is the hardest thing in the game to sell. The owner has tried other concepts. The flotilla maps onto the mechanics (parked token, −1 to the raid, +2 silver, displacement and splitting) better than any of them. Don't swap it for a more historically plausible stand-in, and don't add copy that apologises for it or winks at it. Sell it the way section 2 says: play it completely straight, as ordinary business, and let the arrangement be funny.
+
 **[DECIDED]** Flotillas don't change which crossing a clan chooses. The forecast shows the next raid; the skill is mooring where it will come.
 
 ## 5. Current implementation (as of this spec)
