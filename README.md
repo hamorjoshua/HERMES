@@ -17,3 +17,7 @@ Balance, automatic versus manual timing, early endings by purchase, the value of
 - Original island, clan, ship, interface, trophy and chart artwork in `src/art.js`, `src/art/` and `src/merchant.css` was created for this project. The app icons use the same ship. The browser synthesizes the optional sounds locally.
 - [Alegreya](https://github.com/huertatipografica/Alegreya), 600 Latin, bundled from @fontsource/alegreya 5.3.1. [SIL Open Font License](public/licenses/Alegreya-OFL.txt).
 - [Space Grotesk](https://github.com/floriankarsten/space-grotesk), regular and bold. [SIL Open Font License](public/licenses/Space-Grotesk-OFL.txt).
+
+## Phase 2
+
+Read the [balance report](BALANCE.md) for the exact score ceiling, winning strategies and simulated buying opportunities. Run `npm run balance` for the full analysis or `npm run balance -- --sample-only` for the policy simulations. The analysis runs separately from the game.
