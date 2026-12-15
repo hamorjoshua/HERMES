@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" viewBox="0 0 800 800" fill="none">
+  <defs>
+    <pattern id="swells" width="138" height="88" patternUnits="userSpaceOnUse" stroke="#8dc9bf" stroke-width="1.2">
+      <path d="M9 35q6 0 10-4 5 5 12 4t9-4q4 4 9 4m-28 5h13m49 29q6 0 10-4 5 5 10 4m-13 4h5" opacity=".36"/>
+      <path d="M92 18h16m3 0h6M49 58h12M5 78h22m-12 4h7m99-31h9" opacity=".26"/>
+    </pattern>
+    <path id="land" d="M-38-30H202l-37 38-34 5-4 13-18 4-16-6-21 17 8 7-11 7-28 4-9 17 6 9-10 11 4 9-30 33-40-2Z"/>
+    <g id="shore">
+      <use href="#land" stroke="#73b4ab" stroke-width="83" opacity=".09"/>
+      <use href="#land" stroke="#87b8ae" stroke-width="60" opacity=".09"/>
+      <use href="#land" stroke="#8fd1c6" stroke-width="38" opacity=".13"/>
+      <use href="#land" stroke="#a6c4ab" stroke-width="17" opacity=".2"/>
+      <use href="#land" stroke="#7c9988" stroke-width="3" fill="#213e41"/>
+      <use href="#land" transform="translate(-8 -8)" stroke="#526f63" stroke-width="5"/>
+      <use href="#land" transform="translate(-16 -16)" stroke="#476155" stroke-width="6" fill="#304d45"/>
+      <path d="M8 66l5-18 4 9 7-24 4 13 9-32 7 24 9-8 14-34M70 8l-8 11 17-4 12-13m-81 96 8-20 6-28M21 11 11 31l6-4-10 16m108-30 19-4" stroke="#173437" stroke-width="4"/>
+      <path d="M8 70 15 58m17-25 7-16m-4-3 6-12m11 22 6-13" stroke="#79927a" stroke-width="2"/>
+      <path d="m61 76 6-10 12-2-5 10zm-24 49 6-11 6 7-3 7zm72-85 8-4-1 5z" fill="#405e54" stroke="#83a59b"/>
+    </g>
+    <g id="birds" stroke="#b4d1bd" stroke-width="2" stroke-linecap="round">
+      <path d="M0 8q6-1 9 4 3-7 10-8m4 13q5-2 8 2 0-4 6-6m-26 9q3-1 6 2 1-4 5-5"/>
+    </g>
+    <g id="point" stroke="#c7b78a">
+      <path d="M0-58 9 0H-9Z" fill="#123336"/>
+      <path d="M0-58V0H-9Z" fill="#c7b78a"/>
+    </g>
+    <g id="star"><use href="#point"/><use href="#point" transform="rotate(90)"/><use href="#point" transform="rotate(180)"/><use href="#point" transform="rotate(270)"/></g>
+  </defs>
+  <path fill="url(#swells)" d="M0 0h800v800H0z"/>
+  <g stroke="#cee3c5" opacity=".105">
+    <path d="M0 105h800M0 695h800M103 0v800M697 0v800M0 0l800 800M0 800 800 0M103 695 395 0m405 404L103 695M697 105 400 800M0 393l697-288"/>
+    <circle cx="400" cy="400" r="285"/><circle cx="400" cy="400" r="367"/><circle cx="400" cy="400" r="373" stroke-dasharray="2 7" stroke-width="7"/>
+  </g>
+  <use href="#shore" transform="scale(.85 .92)"/>
+  <use href="#shore" transform="translate(800) scale(-1.22 .96)"/>
+  <use href="#shore" transform="translate(800 800) scale(-1.12 -1.43)"/>
+  <use href="#shore" transform="translate(0 800) scale(.43 -.58)"/>
+  <use href="#birds" x="220" y="87"/><use href="#birds" x="657" y="390"/>
+  <use href="#birds" x="545" y="667"/><use href="#birds" x="44" y="471"/>
+  <g transform="translate(103 695)" opacity=".75" stroke="#b6ac80">
+    <circle r="40"/><circle r="34"/><circle r="37" stroke-width="4" stroke-dasharray="1 5"/>
+    <use href="#star" transform="rotate(45) scale(.68)"/><use href="#star"/>
+    <circle r="7" fill="#15363b" stroke-width="2"/><circle r="3" fill="#b6ac80"/>
+    <path d="M-5-64v-13L5-64v-13" stroke-width="2"/>
+  </g>
+</svg>

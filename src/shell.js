@@ -25,15 +25,16 @@ export function onCommand(fn) {
     else fn(b.dataset.do);
   });
 }
-export function load(key,initial) {
+export function load(key,initial,version=1,migrate) {
   try {
     const saved=JSON.parse(localStorage.getItem(key));
-    if (saved?.version===1 && saved.state) return saved.state;
+    if (saved?.version===version && saved.state) return saved.state;
+    if (saved?.version===1 && saved.state && migrate) return migrate(saved.state);
   } catch {}
   return initial();
 }
-export function save(key,state) {
-  try {localStorage.setItem(key,JSON.stringify({version:1,state}));} catch {modal('Save unavailable','<p>Your browser could not store this run. You can keep playing in this window.</p>');}
+export function save(key,state,version=1) {
+  try {localStorage.setItem(key,JSON.stringify({version,state}));} catch {modal('Save unavailable','<p>Your browser could not store this run. You can keep playing in this window.</p>');}
 }
 export function guide(title,body,more='') {
   modal(title,body,button('new','Restart…')+more+button('close','Play',{cls:'primary'}));
@@ -45,5 +46,5 @@ export const endCopy=s=>'<strong>'+(s.status==='won'?'Victory':'Defeat')+'</stro
 
 // Keep iOS edge drags on the board from scrolling the page; guides may scroll.
 document.addEventListener('touchmove', event => {
-  if (!dialog.open && event.touches.length === 1 && event.cancelable) event.preventDefault();
+  if (!dialog.open && event.target.closest('.chart') && event.touches.length === 1 && event.cancelable) event.preventDefault();
 }, {passive:false});

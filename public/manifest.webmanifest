@@ -1,14 +1,14 @@
 {
-  "name": "Brokerage",
-  "short_name": "Brokerage",
-  "description": "Broker three rival powers across three eras.",
+  "name": "The Skeld Isles",
+  "short_name": "The Skeld Isles",
+  "description": "Trade with three rival clans in the Skeld Isles over three raiding summers.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "theme_color": "#f4f2e8",
-  "background_color": "#f4f2e8",
+  "theme_color": "#101f25",
+  "background_color": "#101f25",
   "icons": [
     {
       "src": "./icons/192.png",
