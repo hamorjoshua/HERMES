@@ -3,6 +3,7 @@
   src:url('./fonts/Alegreya.woff2') format('woff2');
   font-weight:600;
 }
+html:has(body.hermes) {background:#09151a}
 body.hermes {
   --paper:#101f25;
   --ink:#fff1d4;
@@ -25,7 +26,7 @@ body.hermes {
     display:grid;
     grid-template-rows:auto auto auto minmax(252px,1fr) auto auto;
     background:var(--paper);
-    height:var(--screen-h,100dvh);
+    height:100dvh;
     min-height:610px;
     width:min(100%,660px);
     padding:max(env(safe-area-inset-top),6px) var(--pad) max(env(safe-area-inset-bottom),10px);
