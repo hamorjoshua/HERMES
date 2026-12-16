@@ -43,6 +43,7 @@ body.hermes {
     display:block;flex:none;width:46px;aspect-ratio:112/86;
     background:url('./art/ship.svg') center / contain no-repeat;
   }
+  & .market-mark {display:block;width:78%;color:var(--target)}
   & .crest {width:22px;flex:none}
   & h1,& h2,& h3 {font:600 24px/1.1 var(--heading);letter-spacing:0;margin:0}
   & h1,& h2,& button,& nav,& .row,& .row>span,& .clock,& .speeds {display:flex;align-items:center;gap:8px}
@@ -143,14 +144,26 @@ body.hermes {
     content:'';position:absolute;left:100%;top:50%;transform:translateY(-50%);
     border-left:2.5cqw solid #ffdb85;border-block:1.45cqw solid transparent;
   }
-  & .lane.moored>span {width:clamp(30px,8cqw,54px);background:#172627;border-color:var(--accent)}
-  & .lane .ship {width:90%}
+  & .market-badge, & .lane.moored>.market-badge {
+    position:relative;display:grid;place-items:center;
+    width:100%;aspect-ratio:1;border-radius:50%;
+    background:#172627db;border:1px solid #edc47c70;box-shadow:none;
+  }
+  & .lane.moored>.market-badge {width:clamp(32px,9.4cqw,60px)}
+  & .lane.active>.market-badge {outline-color:#ffcf7099;outline-offset:2px}
   & .lane.pending>span,& .pending .nameplate {outline:2px dotted #fff2d0;outline-offset:3px}
+  & .lane.pending>.market-badge {outline:1px dotted #fff2d0cc;outline-offset:2px}
   & .port:hover .nameplate,& .lane:hover>span {border-color:white;filter:brightness(1.2)}
   & .moving {width:9%;z-index:4;filter:drop-shadow(0 3px 3px #00171e);pointer-events:none}
-  & .moving .ship {width:100%;filter:grayscale(1) brightness(1.55) drop-shadow(1px 2px 1px #021618)}
-  & .moving.west .ship {transform:scaleX(-1)}
-  & .market .ship {filter:none}
+  & .moving.lead {width:10%;z-index:5}
+  & .moving>.ship {width:100%;filter:grayscale(1) brightness(1.55) drop-shadow(1px 2px 1px #021618)}
+  & .moving.west>.ship {transform:scaleX(-1)}
+  & .moving.market {width:clamp(28px,8%,49px)}
+  & .market-wind {
+    position:absolute;right:50%;top:50%;width:170%;overflow:visible;
+    color:#ccf5e5;transform-origin:right center;
+    transform:translateY(-50%) rotate(var(--wind-angle));
+  }
   & .replaying button:not([data-do=pause]) {cursor:wait}
   & .wide {display:none}
   & .holdings {width:100%;display:grid;grid-template-columns:1fr;gap:4px;border:none;padding:0}

@@ -27,6 +27,15 @@ const icons = {
 };
 export const icon = name => svg('0 0 24 24', `<path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" d="${icons[name]}"/>`, 'icon');
 export const ship = '<span class="ship" aria-hidden="true"></span>';
+export const marketMark = svg('0 0 24 24', `
+  <path d="M12 3v17M7 20h10M4 7h16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
+  <path d="m2 13 3-6 3 6m8 0 3-6 3 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M1 12h8a4 4 0 0 1-8 0m14 0h8a4 4 0 0 1-8 0" fill="currentColor"/>`, 'market-mark');
+export const marketWind = svg('0 0 64 36', `<g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
+  <path d="M14 11h24c10 0 10-12 2-9"/>
+  <path d="M3 18h46c12 0 12-14 3-11"/>
+  <path d="M21 25h18c10 0 10 13 2 9"/>
+</g>`, 'market-wind');
 
 const tree = (x,y,k) => `<g transform="translate(${x} ${y}) scale(${k})">
   <path fill="#122e2c" d="M0 0h3v-7h11l-8-12h4l-7-12h4L1-47l-7 17h4l-8 12h5l-8 11H0Z"/>
